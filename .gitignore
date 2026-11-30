@@ -35,3 +35,9 @@ PROJECT_FULL_IMPLEMENTATION_PLAN.md
 
 PROJECT_GENERAL_REFERENCE.md
 
+
+
+# Logs, caches, audit output
+*.log
+.vite/
+AUDIT_REPORT_PHASE_*.md
