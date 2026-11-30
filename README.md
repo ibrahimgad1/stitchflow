@@ -1,45 +1,61 @@
-# Clothing Factory Management System
+# StitchFlow
 
-Offline-first Windows desktop system for managing a clothing factory.
+Offline-first Windows desktop app for running a clothing factory: purchasing, production, finished inventory, and sales, with an Arabic-first interface.
 
-Start with:
+## Stack
 
-```text
-PROJECT_GENERAL_REFERENCE.md
-PROJECT_FULL_IMPLEMENTATION_PLAN.md
-docs/source/clothing_factory_domain_technical_design.md
-docs/source/desktop_business_management_technical_plan.md
+- **Desktop shell:** Electron
+- **Frontend:** React, Vite, TypeScript, TanStack Query, React Router
+- **Backend:** local Express API (TypeScript), validated with Zod, secured with Helmet, JWT, and rate limiting
+- **Database:** SQLite through better-sqlite3, with SQL migrations
+- **Tests:** Vitest and Supertest
+
+## Features
+
+- Login and role-based authentication
+- Master data management
+- Purchasing: receivings, supplier payments, ledger, and adjustments
+- Production tracking and finished-goods inventory
+- Sales invoices and customer payments
+- Barcode and QR code generation, Excel import and export
+- Fully offline: the backend and database run locally on the user's machine
+
+## Screenshots
+
+| Dashboard | Stock reports |
+|---|---|
+| ![Dashboard](visual_test_output/dashboard-ar.png) | ![Stock reports](visual_test_output/stock-reports-ar.png) |
+
+## How to run
+
+Requirements: Node.js 20+ and npm.
+
+```bash
+npm install
+cp backend/.env.example backend/.env   # then set JWT_SECRET and the default admin password
+npm run db:migrate
+npm run db:seed
 ```
 
-Planned architecture:
+Run the backend and the frontend in two terminals:
 
-```text
-Electron desktop app
-React/Vite renderer
-Local Express backend
-SQLite database with better-sqlite3
+```bash
+npm run dev:backend
+npm run dev:frontend
 ```
 
-Current setup status:
+Or open the desktop app in development:
 
-```text
-[x] Documentation organized
-[x] Master reference created
-[x] Full phased plan created
-[x] Initial project scaffold created
-[x] Dependencies installed
-[x] Migrations executed
-[x] Health endpoint verified
-[x] Frontend dev server verified
-[x] Electron dev smoke test verified
-[x] Basic auth API verified
-[x] Basic frontend login flow scaffolded
-[x] Master data backend and UI verified
-[x] Purchasing backend verified
-[x] Purchasing UI scaffolded (receivings, payments, ledger, adjustments)
-[x] Production backend verified
-[x] Production and finished inventory UI scaffolded
-[x] Sales/customer payments backend implemented
-[x] Sales invoices and customer payments UI scaffolded
-[ ] Packaged Electron smoke test verified
+```bash
+npm run dev:electron
 ```
+
+Other commands: `npm run build`, `npm run lint`, `npm test`. Build a Windows installer with `npm --workspace electron run build`.
+
+## Status
+
+In active development. The scaffold, authentication, master data, purchasing, production and finished inventory, and sales with customer payments are implemented and verified. The packaged Electron smoke test is still pending.
+
+## Documentation
+
+Design and planning documents are in `PROJECT_GENERAL_REFERENCE.md`, `PROJECT_FULL_IMPLEMENTATION_PLAN.md`, and `docs/source/`.
